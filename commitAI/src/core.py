@@ -1,6 +1,7 @@
 from google import genai
 from schemas import CommitSchema
 from settings import Config
+from llm import call_model
 from utils import PROMPT
 
 cfg = Config()
@@ -15,23 +16,11 @@ def main():
     )
     user_desc = input('Descrição: ')
 
-    interaction = client.interactions.create(
-        model=cfg.MODELO,
-        system_instruction=PROMPT,
-        input=user_desc,
-        store=False,
-        generation_config={
-            'max_output_tokens': cfg.MAX_TOKENS,
-            'thinking_level': cfg.THINKING_LEVEL,
-        },
-        response_format={
-            'type': 'text',
-            'mime_type': 'application/json',
-            'schema': CommitSchema.model_json_schema(),
-        },
+    model_response = call_model(
+        user_input=user_desc, prompt=PROMPT, cfg=cfg
     )
 
-    commit = CommitSchema.model_validate_json(interaction.output_text)
+    commit = CommitSchema.model_validate_json(model_response)
     print(commit.formatar())
 
 
