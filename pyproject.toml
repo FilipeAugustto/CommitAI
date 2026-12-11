@@ -14,7 +14,7 @@ dependencies = [
 
 [tool.ruff]
 line-length = 79
-extend-exclude = ['utils.py']
+extend-exclude = ['utils.py', 'errors.py']
 
 [tool.ruff.lint]
 preview = true
@@ -30,6 +30,7 @@ addopts = ['-p', 'no:warnings', '--cov=src', '--cov-context=test']
 
 [tool.poe] 
 poetry_command = ""
+executor.type = "poetry"
 
 [tool.poe.tasks]
 lint = { cmd = "ruff check" }
@@ -42,7 +43,7 @@ test.sequence = [
   { cmd = "pytest -s -x -vv $POE_EXTRA_ARGS" },
   { cmd = "coverage html --show-contexts" },
 ]
-exec = { cmd = "python commitAI/src/core.py"}
+exec = { cmd = "poetry run python commitAI/src/core.py"}
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
