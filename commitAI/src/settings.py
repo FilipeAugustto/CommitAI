@@ -11,3 +11,4 @@ class Config(BaseSettings):
     MODELO: str
     THINKING_LEVEL: str
     MAX_TOKENS: int
+    TIMEOUT: int
